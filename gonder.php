@@ -3,7 +3,7 @@
 // Formdan gelen mesajı aşağıdaki adrese e-posta olarak iletir. Şifre veya ek hesap gerektirmez;
 // hosting'in kendi posta sunucusunu (PHP mail) kullanır.
 
-$ALICI    = 'info@emav.com.tr';          // mesajların düşeceği kutu
+$ALICI    = 'egitim@emav.com.tr';          // mesajların düşeceği kutu
 $GONDEREN = 'no-reply@emav.com.tr';      // alan adıyla aynı olmalı (spam'e düşmemesi için)
 
 header('Content-Type: application/json; charset=utf-8');

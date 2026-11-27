@@ -22,7 +22,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // İletişim formu
-// 1) Sunucudaki gonder.php'ye gönderir; mesaj doğrudan info@emav.com.tr kutusuna düşer.
+// 1) Sunucudaki gonder.php'ye gönderir; mesaj doğrudan egitim@emav.com.tr kutusuna düşer.
 // 2) Sunucu yanıt vermezse (ör. PHP olmayan test ortamı) ziyaretçinin e-posta programında hazır mesaj açar.
 const form = document.getElementById('iletisim-form');
 if (form) {
@@ -41,7 +41,7 @@ if (form) {
       '',
       d.get('mesaj')
     ];
-    window.location.href = 'mailto:info@emav.com.tr?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(satirlar.join('\n'));
+    window.location.href = 'mailto:egitim@emav.com.tr?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(satirlar.join('\n'));
   };
 
   form.addEventListener('submit', async e => {
