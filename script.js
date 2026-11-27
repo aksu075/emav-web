@@ -1,7 +1,19 @@
-// Mobil menü
+// Mobil menü: sağdan kayan panel
 const burger = document.querySelector('.burger'), menu = document.querySelector('nav ul');
-burger && burger.addEventListener('click', () => menu.classList.toggle('open'));
-menu && menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+if (burger && menu) {
+  const overlay = document.createElement('div');
+  overlay.className = 'nav-overlay';
+  burger.closest('header').appendChild(overlay);
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+  };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  overlay.addEventListener('click', () => setMenu(false));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+}
 
 // Kaydırınca görünür olan bloklar
 const io = new IntersectionObserver(es => es.forEach(e => {
