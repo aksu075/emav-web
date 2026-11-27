@@ -8,6 +8,7 @@
 <meta property="og:title" content="İletişim | EMAV Akademi">
 <meta property="og:description" content="EMAV Akademi iletişim bilgileri, adres, telefon ve teklif talep formu.">
 <meta property="og:image" content="assets/img/istanbul_gece.jpg">
+<link rel="alternate" hreflang="en" href="en/contact.html">
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,8 @@
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="EMAV Akademi"></a>
   <nav><ul>
-    <li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="surec.html">Çalışma Sürecimiz</a></li><li><a href="egitimler.html">Eğitimler</a></li><li><a href="iletisim.html" class="active">İletişim</a></li>
+    <li><a href="index.html">Ana Sayfa</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="hizmetler.html">Hizmetler</a></li><li><a href="surec.html">Çalışma Sürecimiz</a></li><li><a href="egitimler.html">Eğitimler</a></li><li><a href="iletisim.html" class="active">İletişim</a></li>
+    <li class="lang"><a class="on" href="iletisim.html" lang="tr" title="Türkçe">TR</a><a class="" href="en/contact.html" lang="en" title="English">EN</a></li>
     <li><a class="btn btn-gold" href="iletisim.html#form">Teklif Alın</a></li>
   </ul></nav>
   <button class="burger" aria-label="Menü"><span></span><span></span><span></span></button>
@@ -56,7 +58,7 @@
         </ul>
         <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Palladium+Tower+Ata%C5%9Fehir+%C4%B0stanbul">Yol tarifi alın</a>
       </div>
-      <form id="iletisim-form" class="reveal">
+      <form id="iletisim-form" class="reveal" data-lang="tr" data-ok="Mesajınız bize ulaştı. En kısa sürede dönüş yapacağız." data-fail="Mesaj gönderilemedi; e-posta programınız açılıyor.">
         <div class="f2">
           <div><label for="ad">Ad Soyad *</label><input id="ad" name="ad" required></div>
           <div><label for="kurum">Kurum</label><input id="kurum" name="kurum"></div>
@@ -69,8 +71,10 @@
         <select id="hizmet" name="hizmet"><option>Kişilik Analizi Projesi</option><option>Kurumsal Eğitimler</option><option>Bireysel / Grup Danışmanlığı</option><option>Endüstriyel Psikoloji Danışmanlığı</option><option>Diğer</option></select>
         <label for="mesaj">Mesajınız *</label>
         <textarea id="mesaj" name="mesaj" required placeholder="Kurumunuz, personel sayınız ve ihtiyacınız hakkında kısaca bilgi verebilirsiniz."></textarea>
-        <label class="consent"><input type="checkbox" required> <span>Paylaştığım bilgilerin iletişim amacıyla işlenmesine ilişkin <a href="kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum.</span></label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <label class="consent"><input type="checkbox" required> <span>Paylaştığım bilgilerin iletişim amacıyla işlenmesine ilişkin <a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum.</span></label>
         <button class="btn btn-gold" type="submit">Mesajı gönder</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
     <div class="map reveal">

@@ -1,0 +1,31 @@
+# main dalına her push'ta siteyi emav.com.tr hosting'ine (public_html) FTP ile yükler.
+# Gerekli repo secret'ları: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+name: Deploy to emav.com.tr
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: FTP ile yükle
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            YUKLEME_NOTU.md
+      - name: Secret tanımlı değil
+        if: env.FTP_SERVER == ''
+        run: echo "FTP secret'ları tanımlı değil; yükleme atlandı."

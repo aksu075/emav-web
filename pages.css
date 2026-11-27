@@ -78,3 +78,19 @@ a.cc:hover{border-color:var(--gold);transform:translateY(-4px)}
  .timeline::before{left:23px}.tl-no{width:48px;height:48px;font-size:16px}.tl-item{gap:16px}.tl-body{padding:20px}
  .quote-band{padding:60px 0}
 }
+
+/* dil seçici, form durumu */
+nav ul{gap:24px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:0!important}
+.lang a{font-size:12.5px;font-weight:600;padding:7px 12px;letter-spacing:.06em;color:var(--grey)}
+.lang a::after{display:none}
+.lang a.on{background:var(--dark);color:#fff}
+.lang a:not(.on):hover{color:var(--gold-dark)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status{margin-top:14px;font-size:14.5px;font-weight:500;min-height:1.2em}
+.form-status.ok{color:#2e7d32}.form-status.fail{color:#b3261e}
+@media(max-width:1180px){
+ nav ul{display:none;position:absolute;left:0;right:0;top:76px;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:10px 0;align-items:stretch}
+ nav ul.open{display:flex}nav li{padding:12px 24px}nav .btn{margin:6px 0;justify-content:center}.burger{display:block}
+ .lang{align-self:flex-start;margin:8px 24px}
+}
