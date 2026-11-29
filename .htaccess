@@ -1,0 +1,3 @@
+# Deploy durum dosyasi ve gizli dosyalar disariya kapali
+RewriteEngine On
+RewriteRule ^\.ftp-deploy - [F,L]
