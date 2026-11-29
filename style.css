@@ -154,5 +154,5 @@ footer a:hover{color:var(--gold)}
  nav ul.open{display:flex}nav li{padding:12px 24px}nav .btn{margin:6px 0}
  .burger{display:block}.cards{grid-template-columns:1fr}.process .steps{grid-template-columns:1fr}
  .why-grid{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}
- .mv{grid-template-columns:1fr}.topbar .wrap{justify-content:center}.hero-stats{gap:28px}
+ .mv{grid-template-columns:1fr}.topbar .wrap{justify-content:center;padding-top:6px;padding-bottom:6px}.topbar span:first-child{display:none}.topbar{font-size:12.5px}.hero-stats{gap:28px}
 }
